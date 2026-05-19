@@ -1,6 +1,8 @@
-import { TelcoInitials } from "constants";
+import { NumberAllocationPrefixes, TelcoLabels } from "../constants";
 
 export interface TelcoType {
-  label: 'MTN' |  'Airtel';
-  value: typeof TelcoInitials[number]
+  label: typeof TelcoLabels[number] | null;
+  value: typeof NumberAllocationPrefixes[number];
+  category: "mobile";
+  carrierDetection: "original-allocation";
 }

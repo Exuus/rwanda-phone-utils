@@ -19,16 +19,19 @@ interface ReturnValues {
 export type PhoneNumberType = (phoneNumber: string) => ReturnValues;
 
 const phoneUtils: PhoneNumberType = (phoneNumber) => {
-  const phone = phoneNumber?.replace(/[^\d]/g, "");
+  const hasValidCharacters =
+    typeof phoneNumber === "string" && /^[\d\s()+-]+$/.test(phoneNumber);
+  const phone = `${phoneNumber ?? ""}`.replace(/[^\d]/g, "");
   const unformatted = `${phone}`?.substring(
     `${phone}`.length - constants.shortLength
   );
-  const phoneTelco = constants?.telcos?.find((t) =>
+  const phoneAllocation = constants?.allocations?.find((t) =>
     unformatted.startsWith(`${t.value}`)
   );
   const { isValid, message: errorMessage } = checkPhoneValidity(
     phone,
-    phoneTelco
+    phoneAllocation,
+    hasValidCharacters
   );
 
   return {
@@ -39,7 +42,7 @@ const phoneUtils: PhoneNumberType = (phoneNumber) => {
       ? `+(${constants.prefix}) ${splitByIndex(unformatted, 3)}`
       : null,
     unformatted: isValid ? `${constants.prefix}${unformatted}` : phoneNumber,
-    telco: phoneTelco ? phoneTelco?.label : null,
+    telco: phoneAllocation?.label ?? null,
     short: isValid ? unformatted : null,
     dashed: isValid
       ? `+(${constants.prefix})-${splitByIndex(unformatted, 3, "dash")}`

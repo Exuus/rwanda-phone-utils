@@ -3,10 +3,21 @@ import phoneUtils from "../src";
 import constants from "../src/constants";
 
 describe("Phone utils", () => {
-  describe("Check the phone numbers telco", () => {
-    it("Should return MTN for a number starts with 079", () => {
-      const p = phoneUtils("250795844487").telco;
-      expect(p).toBe("MTN");
+  describe("Check the phone number allocations", () => {
+    it("Should resolve all supported mobile prefixes", () => {
+      const supportedNumbers = [
+        { phone: "250725123456", telco: "Airtel" },
+        { phone: "250735123456", telco: "Airtel" },
+        { phone: "250775123456", telco: "KTRN" },
+        { phone: "250785123456", telco: "MTN" },
+        { phone: "250795123456", telco: "MTN" },
+      ];
+
+      supportedNumbers.forEach(({ phone, telco }) => {
+        const result = phoneUtils(phone);
+        expect(result.isValid).toBe(true);
+        expect(result.telco).toBe(telco);
+      });
     });
   });
 
@@ -80,6 +91,7 @@ describe("Phone utils", () => {
     it("Should be invalid when adding letters", () => {
       const p = phoneUtils("25078532329a");
       expect(p.isValid).toBeFalsy();
+      expect(p.error).toBe(constants.errors.invalid);
     });
   });
 
