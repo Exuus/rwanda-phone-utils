@@ -2,7 +2,7 @@
 
 ![test](https://github.com/Exuus/rwanda-phone-utils/actions/workflows/test.yml/badge.svg) ![Code Coverage](https://codecov.io/gh/Exuus/rwanda-phone-utils/branch/main/graph/badge.svg)
 
-This is a simple npm package that validates and format the structure of phone numbers from Rwanda.
+This is a simple npm package that validates and formats Rwanda mobile phone numbers.
 
 [![NPM](https://nodei.co/npm/@exuus/rwanda-phone-utils.png)](https://nodei.co/npm/@exuus/rwanda-phone-utils/)
 
@@ -34,6 +34,13 @@ phoneUtils("0780000000")
 //     short: "780000000",
 //     dashed: "+(250)-780-000-000",
 //     format: function
+// }
+
+phoneUtils("0770000000")
+// {
+//     isValid: true,
+//     telco: "KTRN",
+//     ...
 // }
 
 phoneUtils("80000000");
@@ -84,6 +91,16 @@ Formatting an invalid number will give your an error message
 phoneUtils("+1780000000").format("short")
 // Phone number is invalid
 ```
+
+## Supported mobile prefixes
+
+The package currently validates Rwanda mobile allocations for:
+
+- `072`, `073` → Airtel
+- `077` → KTRN
+- `078`, `079` → MTN
+
+`isValid` is based on whether the number matches a supported Rwanda mobile allocation. `telco` is the original allocated network for that prefix and may not reflect the subscriber's current carrier where number portability applies.
 
 
 # Contributors

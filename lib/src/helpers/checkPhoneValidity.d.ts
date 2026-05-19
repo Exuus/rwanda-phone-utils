@@ -1,8 +1,5 @@
-import { TelcoType } from "interface";
-declare const _default: (phone: string, phoneTelco?: {
-    label: string;
-    value: TelcoType;
-}) => {
+import { NumberAllocationType } from "../constants";
+declare const _default: (phone: string, phoneAllocation?: NumberAllocationType | undefined, hasValidCharacters?: boolean) => {
     isValid: boolean;
     message: string;
 };
