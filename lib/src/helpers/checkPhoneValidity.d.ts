@@ -2,7 +2,7 @@ import { TelcoType } from "interface";
 declare const _default: (phone: string, phoneTelco?: {
     label: string;
     value: TelcoType;
-} | undefined) => {
+}) => {
     isValid: boolean;
     message: string;
 };

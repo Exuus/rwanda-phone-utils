@@ -1,1 +1,1 @@
-{"version":3,"file":"splitByIndex.d.ts","sourceRoot":"","sources":["../../../src/helpers/splitByIndex.ts"],"names":[],"mappings":"AAAA,QAAA,MAAM,YAAY,UACT,MAAM,SACN,MAAM,WACL,OAAO,GAAG,MAAM,KACvB,MAOF,CAAC;AAEF,eAAe,YAAY,CAAC"}
+{"version":3,"file":"splitByIndex.d.ts","sourceRoot":"","sources":["../../../src/helpers/splitByIndex.ts"],"names":[],"mappings":"AAAA,QAAA,MAAM,YAAY,GAChB,OAAO,MAAM,EACb,OAAO,MAAM,EACb,SAAQ,OAAO,GAAG,MAAgB,KACjC,MAOF,CAAC;AAEF,eAAe,YAAY,CAAC"}
