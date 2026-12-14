@@ -1,7 +1,7 @@
 const splitByIndex = (
   value: string,
   index: number,
-  format: "space" | "dash" = "space"
+  format: "space" | "dash" = "space",
 ): string => {
   const formatString = format === "space" ? " " : "-";
   if (value.length < index) return value;

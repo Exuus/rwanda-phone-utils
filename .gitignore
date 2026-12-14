@@ -1,4 +1,9 @@
 node_modules/
 .nyc_output/
 coverage/
-dist/*
+dist/
+lib/
+.yarn/*
+!.yarn/releases
+!.yarn/plugins
+.pnp.*
