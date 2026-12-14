@@ -1,15 +1,17 @@
 import constants, { formatTypes } from "./constants";
-import formatted_ from "./format";
-import splitByIndex from "./helpers/splitByIndex";
+import format from "./format";
 import checkPhoneValidity from "./helpers/checkPhoneValidity";
 
+export type { formatTypes, TelcoType } from "./constants";
+
 type formatType = string | null;
-interface ReturnValues {
+
+export interface ReturnValues {
   isValid: boolean;
   telco: string | null;
   short: formatType;
   normalized: formatType;
-  error?: string | null;
+  error: string | null;
   dashed: formatType;
   formatted: formatType;
   unformatted: formatType;
@@ -20,39 +22,35 @@ export type PhoneNumberType = (phoneNumber: string) => ReturnValues;
 
 const phoneUtils: PhoneNumberType = (phoneNumber) => {
   const phone = `${phoneNumber ?? ""}`.replace(/\D/g, "");
-  const unformatted = phone.substring(phone.length - constants.shortLength);
-  const phoneTelco = constants.telcos.find((t) =>
-    unformatted.startsWith(`${t.value}`)
-  );
-  const { isValid, message: errorMessage } = checkPhoneValidity(
-    phone,
-    phoneTelco
-  );
+  const short = phone.substring(phone.length - constants.shortLength);
+  const phoneTelco = constants.telcos.find((t) => short.startsWith(t.value));
+  const { isValid, message } = checkPhoneValidity(phone, phoneTelco);
+
+  if (!isValid) {
+    return {
+      isValid,
+      error: message,
+      normalized: null,
+      formatted: null,
+      unformatted: phoneNumber ?? null,
+      telco: null,
+      short: null,
+      dashed: null,
+      format: () => constants.errors.invalid,
+    };
+  }
 
   return {
     isValid,
-    error: isValid ? null : errorMessage,
-    normalized: isValid ? `250${unformatted}` : null,
-    formatted: isValid
-      ? `+(${constants.prefix}) ${splitByIndex(unformatted, 3)}`
-      : null,
-    unformatted: isValid ? `${constants.prefix}${unformatted}` : phoneNumber,
-    telco: isValid && phoneTelco ? phoneTelco.label : null,
-    short: isValid ? unformatted : null,
-    dashed: isValid
-      ? `+(${constants.prefix})-${splitByIndex(unformatted, 3, "dash")}`
-      : null,
-    format(shape) {
-      return isValid
-        ? formatted_(unformatted, shape)
-        : constants.errors.invalid;
-    },
+    error: null,
+    normalized: format(short, "normalized"),
+    formatted: format(short, "space"),
+    unformatted: format(short, "unformatted"),
+    telco: phoneTelco ? phoneTelco.label : null,
+    short,
+    dashed: format(short, "dashed"),
+    format: (shape) => format(short, shape),
   };
 };
 
 export default phoneUtils;
-
-// TODO
-// - configure eslint and prettier
-// - refactor format
-// - add all possible format

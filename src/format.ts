@@ -1,43 +1,43 @@
 import constants, { formatTypes } from "./constants";
 import splitByIndex from "./helpers/splitByIndex";
 
-export default (unformatted: string, formatShape?: formatTypes): string => {
-  if (!formatShape) return unformatted;
+export default (digits: string, formatShape?: formatTypes): string => {
+  if (!formatShape) return digits;
 
   switch (formatShape) {
     case "dashed":
-        return `+(${constants.prefix})-${splitByIndex(unformatted, 3, "dash")}`
+      return `+(${constants.prefix})-${splitByIndex(digits, 3, "dash")}`;
 
     case "dashed-short":
-        return `${splitByIndex(unformatted, 3, "dash")}`
+      return `${splitByIndex(digits, 3, "dash")}`;
 
     case "dashed-normalized":
-        return `0${splitByIndex(unformatted, 3, "dash")}`
+      return `0${splitByIndex(digits, 3, "dash")}`;
 
     case "dashed-unformatted":
-        return `${constants.prefix}-${splitByIndex(unformatted, 3, "dash")}`
+      return `${constants.prefix}-${splitByIndex(digits, 3, "dash")}`;
 
     case "space":
-        return `+(${constants.prefix}) ${splitByIndex(unformatted, 3, "space")}`
+      return `+(${constants.prefix}) ${splitByIndex(digits, 3, "space")}`;
 
     case "space-short":
-        return `${splitByIndex(unformatted, 3, "space")}`
-  
+      return `${splitByIndex(digits, 3, "space")}`;
+
     case "space-normalized":
-        return `0${splitByIndex(unformatted, 3, "space")}`
-  
+      return `0${splitByIndex(digits, 3, "space")}`;
+
     case "space-unformatted":
-        return `${constants.prefix} ${splitByIndex(unformatted, 3, "space")}`
-  
+      return `${constants.prefix} ${splitByIndex(digits, 3, "space")}`;
+
     case "normalized":
-        return `0${unformatted}`
-        
+      return `0${digits}`;
+
     case "unformatted":
-        return `250${unformatted}`
+      return `${constants.prefix}${digits}`;
 
     case "short":
-        return unformatted
-  
+      return digits;
+
     default:
       return "";
   }
