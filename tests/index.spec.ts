@@ -148,4 +148,39 @@ describe("Phone utils", () => {
       });
     });
   });
+
+  describe("Regression: strict prefix validation", () => {
+    it("Should accept the international 00250 prefix", () => {
+      expect(phoneUtils("00250788123456").isValid).toBe(true);
+    });
+
+    it("Should reject numbers with junk before the 9 subscriber digits", () => {
+      ["9788123456", "55788123456", "250999788123456", "1788123456"].forEach(
+        (phone) => {
+          const p = phoneUtils(phone);
+          expect(p.isValid).toBe(false);
+          expect(p.error).toBe(constants.errors.invalid);
+        }
+      );
+    });
+
+    it("Should not report a telco for an invalid number", () => {
+      expect(phoneUtils("+256788123456").telco).toBeNull();
+    });
+  });
+
+  describe("Regression: robustness", () => {
+    it("Should not throw on undefined or null input", () => {
+      [undefined, null].forEach((input) => {
+        const p = phoneUtils(input as unknown as string);
+        expect(p.isValid).toBe(false);
+        expect(p.error).toBe(constants.errors.short);
+      });
+    });
+
+    it("Should allow format to be destructured", () => {
+      const { format } = phoneUtils("0788123456");
+      expect(format("dashed-normalized")).toBe("0788-123-456");
+    });
+  });
 });

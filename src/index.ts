@@ -19,11 +19,9 @@ interface ReturnValues {
 export type PhoneNumberType = (phoneNumber: string) => ReturnValues;
 
 const phoneUtils: PhoneNumberType = (phoneNumber) => {
-  const phone = phoneNumber?.replace(/[^\d]/g, "");
-  const unformatted = `${phone}`?.substring(
-    `${phone}`.length - constants.shortLength
-  );
-  const phoneTelco = constants?.telcos?.find((t) =>
+  const phone = `${phoneNumber ?? ""}`.replace(/\D/g, "");
+  const unformatted = phone.substring(phone.length - constants.shortLength);
+  const phoneTelco = constants.telcos.find((t) =>
     unformatted.startsWith(`${t.value}`)
   );
   const { isValid, message: errorMessage } = checkPhoneValidity(
@@ -39,13 +37,13 @@ const phoneUtils: PhoneNumberType = (phoneNumber) => {
       ? `+(${constants.prefix}) ${splitByIndex(unformatted, 3)}`
       : null,
     unformatted: isValid ? `${constants.prefix}${unformatted}` : phoneNumber,
-    telco: phoneTelco ? phoneTelco?.label : null,
+    telco: isValid && phoneTelco ? phoneTelco.label : null,
     short: isValid ? unformatted : null,
     dashed: isValid
       ? `+(${constants.prefix})-${splitByIndex(unformatted, 3, "dash")}`
       : null,
     format(shape) {
-      return this.isValid
+      return isValid
         ? formatted_(unformatted, shape)
         : constants.errors.invalid;
     },

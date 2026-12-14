@@ -28,8 +28,9 @@ phoneUtils("0780000000")
 // {
 //     isValid: true,
 //     error: null,
-//     normalized: "0780000000",
-//     formatted: "(+250) 780 000 000",
+//     normalized: "250780000000",
+//     formatted: "+(250) 780 000 000",
+//     unformatted: "250780000000",
 //     telco: "MTN",
 //     short: "780000000",
 //     dashed: "+(250)-780-000-000",
@@ -39,13 +40,13 @@ phoneUtils("0780000000")
 phoneUtils("80000000");
 // {
 //     isValid: false,
-//     error: "Phone number is invalid",
+//     error: "Phone number is too short",
 //     normalized: null,
 //     formatted: null,
-//     unformatted: 80000000,
+//     unformatted: "80000000",
 //     telco: null,
 //     short: null,
-//     dashed: null
+//     dashed: null,
 //     format: function
 // }
 ```
