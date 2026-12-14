@@ -1,6 +1,6 @@
 {
   "name": "@exuus/rwanda-phone-utils",
-  "version": "1.0.7",
+  "version": "2.0.0",
   "description": "A package to validate and format rwandan phone numbers",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
